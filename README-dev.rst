@@ -8,7 +8,7 @@ Setup for development
 Prerequisites
 ^^^^^^^^^^^^^
 
-* **Pixi and uv:** Install `Pixi <https://pixi.sh/>`_ 0.84.2 and external
+* **Pixi and uv:** Install `Pixi <https://pixi.sh/>`_ >=0.86 and external
   `uv <https://docs.astral.sh/uv/>`_. Keep both commands on ``PATH``; uv is not
   installed by Pixi.
 * **Git LFS:** This repository uses Git LFS. Follow GitHub's `installation
@@ -27,14 +27,22 @@ Prerequisites
 
   Never add credentials to ``pixi.toml`` or ``pixi.lock``.
 
+.. note:: External contributors using Pixi
+
+   If you do not have Mira Artifactory credentials, comment out ``extra-index-urls``
+   under ``[feature.mira-pypi.pypi-options]`` in ``pixi.toml``, then run
+   ``pixi lock``. Packages configured with version references will resolve from
+   public PyPI; packages configured with Git references will resolve from Git.
+   Keep these local ``pixi.toml`` and ``pixi.lock`` changes uncommitted.
+
 Install and test
 ^^^^^^^^^^^^^^^^
 
 The shared lock covers Windows and Linux with multiple Python versions::
 
-    pixi install --locked -e py312
-    pixi run --frozen -e py312 install
-    pixi run --frozen -e py312 test
+    pixi install -e py312
+    pixi run -e py312 install
+    pixi run -e py312 test
 
 The ``install`` task installs this checkout in editable mode without changing
 locked dependencies, then checks package compatibility.
@@ -72,7 +80,7 @@ installs uv separately. Fetch the Git LFS documentation images, then
 build HTML with::
 
     git lfs pull
-    pixi run --frozen --environment docs build-docs
+    pixi run build-docs
 
 The task installs the local package without dependencies, uses the checked-in
 configuration ``docs/source/conf.py``, and builds the documentation from
@@ -108,7 +116,7 @@ Install `prek <https://prek.j178.dev/>`_ and use the existing hook configuration
     prek install -t prepare-commit-msg -t commit-msg -t pre-commit -f --prepare-hooks
     prek run --all-files
 
-The local pylint hook runs in the locked ``py312`` environment.
+The local pylint hook runs in the ``default`` environment as-is.
 
 Test layout
 ^^^^^^^^^^^

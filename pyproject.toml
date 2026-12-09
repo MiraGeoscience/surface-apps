@@ -31,8 +31,8 @@ maintainers = [
 ]
 dependencies = [
     # Mira packages
-    "geoh5py>=0.14.0b1,==0.14.*",
-    "geoapps-utils>=0.8.0b1,==0.8.*",
+    "geoh5py>=0.14.0rc1,==0.14.*",
+    "geoapps-utils>=0.8.0rc1,==0.8.*",
     # other direct dependencies
     "numpy>=2.4.2,==2.4.*",
     "pydantic==2.12.*",
@@ -71,23 +71,6 @@ include = [
     { path = "surface_apps/_version.py", format = ["sdist", "wheel"] },
 ]
 version = "0.0.0.dev0"
-
-
-[dependency-groups]
-dev = [
-    { include-group = "test" },
-    { include-group = "lint" },
-    "Pygments",
-]
-docs = [
-    "alabaster==1.*",
-    "packaging",
-    "sphinx",
-    "sphinx-issues",
-    "sphinxcontrib-googleanalytics",
-]
-test = ["pytest", "pytest-cov", "pyyaml", "packaging"]
-lint = ["pylint"]
 
 [tool.poetry.requires-plugins]
 poetry-dynamic-versioning = { version = ">=1.9.1, 1.*", extras = ["plugin"] }
