@@ -15,6 +15,7 @@ repos:
     rev: 2.5.2
     hooks:
     -   id: poetry-check
+        args: [--no-plugins]
 -   repo: https://github.com/hadialqattan/pycln
     rev: v2.6.1
     hooks:
@@ -49,18 +50,24 @@ repos:
     -   id: relint
         args: [-W]  # to fail on warnings
 -   repo: https://github.com/MiraGeoscience/pre-commit-hooks
-    rev: v1.3.0
+    rev: 4e65c0c1905f8de5552a5b43c3299d6b8600cd4a
     hooks:
     -   id: check-copyright
         files: (^package\.rst|^LICENSE|^README(|-dev)\.rst|\.py|\.pyi)$
         exclude: (^\.|^docs/)
+    -   id: check-recipe
+    -   id: check-pixi-lock
+        args:
+        -   --pypi-feature=mira-pypi
+        -   --conda-feature=conda-rt
+        -   --strict-pypi
     -   id: prepare-commit-msg
     -   id: check-commit-msg
 -   repo: local
     hooks:
     -   id: pylint
         name: pylint
-        entry: .\\devtools\\conda_env_pylint.bat
+        entry: pixi run --as-is lint
         language: system
         require_serial: true  # pylint does its own parallelism
         types: [python]
@@ -69,7 +76,7 @@ repos:
     rev: v2.4.3
     hooks:
     -   id: codespell
-        exclude: (-lock\.ya?ml|\benvironments/.*\.ya?ml|\.ipynb|^THIRD_PARTY_SOFTWARE\.rst)$
+        exclude: (pixi\.lock|\.ipynb|^THIRD_PARTY_SOFTWARE\.rst)$
         entry: codespell -I .codespellignore
 -   repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
