@@ -37,6 +37,7 @@ autodoc_mock_imports = [
     "skimage",
     "geoapps_utils",
     "pydantic",
+    "surface_apps",
     "tqdm",
 ]
 extensions = [
