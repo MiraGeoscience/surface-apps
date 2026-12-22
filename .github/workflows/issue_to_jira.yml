@@ -12,9 +12,10 @@ jobs:
     permissions:
       contents: read
       issues: write
+    with:
+      project-key: 'GEOPY'
+      components: '[{"name": "surface-apps"}]'
     secrets:
       JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
-      JIRA_USER_EMAIL: ${{ secrets.JIRA_USER_EMAIL_WRITE }}
       JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN_WRITE }}
-    with:
-      project_key: 'GEOPY'
+      JIRA_USER_EMAIL: ${{ secrets.JIRA_USER_EMAIL_WRITE }}
